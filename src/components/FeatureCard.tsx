@@ -1,5 +1,3 @@
-"use client";
-
 interface FeatureCardProps {
   icon: string;
   title: string;

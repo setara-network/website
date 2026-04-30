@@ -49,15 +49,49 @@ export default async function UseCasePage({
     headline: uc.headline,
     description: uc.metaDescription,
     url: `https://setara.network/use-cases/${uc.slug}`,
+    datePublished: "2026-03-01",
+    dateModified: "2026-03-31",
+    author: {
+      "@type": "Organization",
+      name: "Setara Network",
+      url: "https://setara.network",
+    },
     publisher: {
       "@type": "Organization",
       name: "Setara Network",
       url: "https://setara.network",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://setara.network/setara_dark.png",
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://setara.network/use-cases/${uc.slug}`,
     },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://setara.network" },
+      { "@type": "ListItem", position: 2, name: "Use Cases", item: "https://setara.network/use-cases" },
+      { "@type": "ListItem", position: 3, name: uc.title, item: `https://setara.network/use-cases/${uc.slug}` },
+    ],
+  };
+
+  const howToJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How ${uc.title} Works on Setara Blockchain`,
+    description: uc.metaDescription,
+    step: uc.howItWorks.map((step, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: step.step,
+      text: step.description,
+    })),
   };
 
   const otherUseCases = useCases.filter((u) => u.slug !== uc.slug).slice(0, 3);
@@ -67,6 +101,14 @@ export default async function UseCasePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
       />
 
       {/* Hero */}

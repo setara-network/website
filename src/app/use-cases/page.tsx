@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCases } from "@/data/use-cases";
 
 export const metadata: Metadata = {
-  title: "Use Cases",
+  title: "Blockchain Document Verification Use Cases | Setara Network",
   description:
     "Explore how organizations use Setara blockchain for document verification. Sports certificates, university degrees, government records, healthcare, supply chain, legal documents, and more.",
   keywords: [

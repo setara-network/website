@@ -1,15 +1,14 @@
-"use client";
-
 interface SectionHeadingProps {
   title: string;
   subtitle?: string;
   centered?: boolean;
+  id?: string;
 }
 
-export default function SectionHeading({ title, subtitle, centered = true }: SectionHeadingProps) {
+export default function SectionHeading({ title, subtitle, centered = true, id }: SectionHeadingProps) {
   return (
     <div className={`mb-12 ${centered ? "text-center" : ""}`}>
-      <h2 className="text-3xl font-bold tracking-tight text-[#1a1a2e] sm:text-4xl">
+      <h2 id={id} className="text-3xl font-bold tracking-tight text-[#1a1a2e] sm:text-4xl">
         {title}
       </h2>
       {subtitle && (

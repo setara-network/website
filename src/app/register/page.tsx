@@ -70,30 +70,37 @@ export default function RegisterPage() {
             </p>
 
             {/* Network selector */}
-            <div className="mt-6 flex rounded-lg bg-gray-100 p-1">
-              <button
-                type="button"
-                onClick={() => setNetwork("testnet")}
-                className={`flex-1 rounded-md py-2 text-sm font-medium transition ${
-                  network === "testnet"
-                    ? "bg-white text-[#1a1a2e] shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
-                }`}
-              >
-                Testnet
-              </button>
-              <button
-                type="button"
-                onClick={() => setNetwork("mainnet")}
-                className={`flex-1 rounded-md py-2 text-sm font-medium transition ${
-                  network === "mainnet"
-                    ? "bg-white text-[#1a1a2e] shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
-                }`}
-              >
-                Mainnet
-              </button>
-            </div>
+            <fieldset className="mt-6">
+              <legend className="sr-only">Select network</legend>
+              <div className="flex rounded-lg bg-gray-100 p-1" role="radiogroup" aria-label="Network selection">
+                <button
+                  type="button"
+                  onClick={() => setNetwork("testnet")}
+                  role="radio"
+                  aria-checked={network === "testnet"}
+                  className={`flex-1 rounded-md py-2 text-sm font-medium transition ${
+                    network === "testnet"
+                      ? "bg-white text-[#1a1a2e] shadow-sm"
+                      : "text-gray-500 hover:text-gray-700"
+                  }`}
+                >
+                  Testnet
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNetwork("mainnet")}
+                  role="radio"
+                  aria-checked={network === "mainnet"}
+                  className={`flex-1 rounded-md py-2 text-sm font-medium transition ${
+                    network === "mainnet"
+                      ? "bg-white text-[#1a1a2e] shadow-sm"
+                      : "text-gray-500 hover:text-gray-700"
+                  }`}
+                >
+                  Mainnet
+                </button>
+              </div>
+            </fieldset>
             <p className="mt-2 text-xs text-gray-400 text-center">
               {network === "testnet"
                 ? "For development and testing. Data may be reset periodically."
@@ -101,17 +108,22 @@ export default function RegisterPage() {
             </p>
 
             {error && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert" aria-live="assertive">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Organization Name</label>
+                <label htmlFor="reg-org-name" className="block text-sm font-medium text-gray-700">
+                  Organization Name <span className="text-red-500" aria-hidden="true">*</span>
+                  <span className="sr-only">(required)</span>
+                </label>
                 <input
+                  id="reg-org-name"
                   type="text"
                   required
+                  autoComplete="organization"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#E8613C] focus:outline-none focus:ring-2 focus:ring-[#E8613C]/20"
@@ -120,10 +132,15 @@ export default function RegisterPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">First Name</label>
+                  <label htmlFor="reg-first-name" className="block text-sm font-medium text-gray-700">
+                    First Name <span className="text-red-500" aria-hidden="true">*</span>
+                    <span className="sr-only">(required)</span>
+                  </label>
                   <input
+                    id="reg-first-name"
                     type="text"
                     required
+                    autoComplete="given-name"
                     value={form.first_name}
                     onChange={(e) => setForm({ ...form, first_name: e.target.value })}
                     className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#E8613C] focus:outline-none focus:ring-2 focus:ring-[#E8613C]/20"
@@ -131,10 +148,15 @@ export default function RegisterPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Last Name</label>
+                  <label htmlFor="reg-last-name" className="block text-sm font-medium text-gray-700">
+                    Last Name <span className="text-red-500" aria-hidden="true">*</span>
+                    <span className="sr-only">(required)</span>
+                  </label>
                   <input
+                    id="reg-last-name"
                     type="text"
                     required
+                    autoComplete="family-name"
                     value={form.last_name}
                     onChange={(e) => setForm({ ...form, last_name: e.target.value })}
                     className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#E8613C] focus:outline-none focus:ring-2 focus:ring-[#E8613C]/20"
@@ -143,10 +165,15 @@ export default function RegisterPage() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Email</label>
+                <label htmlFor="reg-email" className="block text-sm font-medium text-gray-700">
+                  Email <span className="text-red-500" aria-hidden="true">*</span>
+                  <span className="sr-only">(required)</span>
+                </label>
                 <input
+                  id="reg-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#E8613C] focus:outline-none focus:ring-2 focus:ring-[#E8613C]/20"
@@ -154,10 +181,15 @@ export default function RegisterPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Phone</label>
+                <label htmlFor="reg-phone" className="block text-sm font-medium text-gray-700">
+                  Phone <span className="text-red-500" aria-hidden="true">*</span>
+                  <span className="sr-only">(required)</span>
+                </label>
                 <input
+                  id="reg-phone"
                   type="tel"
                   required
+                  autoComplete="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#E8613C] focus:outline-none focus:ring-2 focus:ring-[#E8613C]/20"

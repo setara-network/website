@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Run a Node — Setara Network",
-  description: "Guide to setting up a Setara validator node for your organization.",
+export const metadata: Metadata = {
+  title: "Run a Validator Node — Docker Setup Guide | Setara Network",
+  description:
+    "Deploy a Setara Proof-of-Authority validator node using Docker Compose. Includes IPFS, chain binary, API server. Minimum: 2 CPU, 4GB RAM, 100GB SSD. Step-by-step with port configuration.",
+  keywords: ["Setara validator node", "blockchain node setup", "Docker validator", "Cosmos SDK node"],
+  alternates: { canonical: "/docs/run-node" },
+  openGraph: {
+    title: "Run a Validator Node | Setara Network",
+    description: "Deploy a Setara validator node via Docker Compose in minutes.",
+    url: "/docs/run-node",
+  },
 };
 
 function Code({ children }: { children: string }) {
@@ -15,12 +24,7 @@ function Code({ children }: { children: string }) {
 
 export default function RunNodePage() {
   return (
-    <div className="min-h-screen bg-white pt-24 pb-20">
-      <article className="mx-auto max-w-3xl px-6">
-        <div className="mb-10">
-          <Link href="/" className="text-sm text-[#E8613C] hover:underline">&larr; Back to Home</Link>
-        </div>
-
+    <article className="mx-auto max-w-3xl px-6 pt-10 pb-20">
         <h1 className="text-4xl font-bold text-[#1a1a2e]">Run a Setara Validator Node</h1>
         <p className="mt-4 text-lg text-gray-600">Set up a Setara validator node for your organization.</p>
         <hr className="my-8 border-gray-200" />
@@ -115,7 +119,6 @@ export default function RunNodePage() {
           <li>Check: <code className="bg-gray-100 px-1.5 py-0.5 rounded text-sm">docker logs setara-ipfs</code></li>
           <li>Ensure port 4001 is accessible</li>
         </ul>
-      </article>
-    </div>
+    </article>
   );
 }
